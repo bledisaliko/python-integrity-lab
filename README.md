@@ -1,12 +1,13 @@
 # Python Integrity Lab
 
-A small Python 3 command-line lab for checking message and file integrity. It uses only the standard library.
+What happens if you add a single character to a message? In this lab, `Patient123` passes the HMAC check. Add an exclamation mark and the same check fails. The script also tries sending a valid request twice. It rejects the second copy because it has already seen that request's nonce.
 
-## Run the lab
+## Try it
 
-1. Create a sample text file, such as `data.txt`, with a line of fictional data.
-2. Run `python lab5_integrity.py`. Enter a message when prompted.
-3. The script prints its SHA-256 digest, checks an HMAC before and after a one-character edit, and shows how a repeated request is rejected.
-4. Enter the path to your sample file. When prompted, edit and save it, then press Enter to compare its new digest with the saved baseline.
+Create a file called `data.txt` in the project folder and type `pending` in it. Then run the script with Python 3:
 
-The script keeps the first file digest in a sibling `.sha256` file. The baseline must be trusted for the comparison to be meaningful. The HMAC key and used nonces live in memory for one run.
+```sh
+python lab5_integrity.py
+```
+
+Enter `Patient123` at the first prompt to see its SHA-256 hash and the message checks. At the file prompt, enter `data.txt`. When the script pauses, change `pending` to `reviewed`, save the file, and press Enter. You'll see a tampering alert because the new hash differs from the original saved in `data.txt.sha256`.
